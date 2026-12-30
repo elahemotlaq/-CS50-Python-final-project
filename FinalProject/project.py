@@ -1,4 +1,15 @@
 import random
+
+# ANSI COLORS
+RESET = "\033[0m"
+PURPLE = "\033[95m"
+CYAN = "\033[96m"
+YELLOW = "\033[93m"
+GREEN = "\033[92m"
+RED = "\033[91m"
+WHITE = "\033[97m"
+BLUE = "\033[94m"
+
 def main():
     results=[]
     j=0
@@ -171,10 +182,31 @@ def main():
         "What is the currency of Japan?": "C",
         "Which planet is famous for its prominent rings?": "B"
     }
-    print("=========================================================")
-    print("||    **The application will ask you 5 questions**     ||")
-    print("|| **Answer each question by entering A, B, C, or D.** ||")
-    print("=========================================================")
+    print("""
+        \033[95m
+        ██████╗ ██╗   ██╗██╗███████╗
+        ██╔═══██╗██║   ██║██║╚══███╔╝
+        ██║   ██║██║   ██║██║  ███╔╝
+        ██║▄▄ ██║██║   ██║██║ ███╔╝
+        ╚██████╔╝╚██████╔╝██║███████╗
+        ╚══▀▀═╝  ╚═════╝ ╚═╝╚══════╝
+        \033[0m
+        \033[96m
+            +--------------------------------+
+            |        QUIZ SYSTEM v1.0        |
+            +--------------------------------+
+        \033[0m
+        \033[93m
+            >> THE APPLICATION HAS 5 QUESTIONS
+            >> CHOOSE A, B, C OR D
+            >> TEST YOUR KNOWLEDGE!
+        \033[0m
+        \033[95m
+            +--------------------------------+
+            |       GOOD LUCK, PLAYER!       |
+            +--------------------------------+
+        \033[0m
+        """)
     
     for i in random.sample(range(1, 21), 5):
         j+=1
@@ -184,35 +216,53 @@ def main():
         "question_id": i,
         "user_answer": user_answer
         })
-        print("=========================================================")
+        #print("=*45")
     
 
     score, final_results = check_answer(results, correct_answers, options) 
 
-    print("=========================================================")
-    print(f"||       =======> FINAL RESULTS ARE HERE <=======      ||")
-    print("=========================================================")
+    print(f"{GREEN}=========================================================")
+    print(f"{GREEN}||" +f"{RED}       =======> FINAL RESULTS ARE HERE <=======      "+f"{GREEN}||")
+    print(f"{GREEN}=========================================================")
     for result in final_results:
-        print("=========================================================")
-        print(f"Question: {result['question']}")
-        print(f"Your answer: {result['user_answer']}")
-        print(f"Correct answer: {result['correct_answer']}")
-        print(f"Result: {'Correct' if result['is_correct'] else 'Incorrect'}")
+        print(f"{CYAN}=========================================================")
+        print(f"{WHITE}Question: {result['question']}")
+        print(f"{PURPLE} Your answer: {result['user_answer']}")
+        print(f"{GREEN} Correct answer: {result['correct_answer']}")
+        print(f"{YELLOW} Result: {'Correct' if result['is_correct'] else 'Incorrect'}")
     
-    print("=========================================================")
-    print(f"||        ***YOUR FINAL SCORE IS: {calculate_score(score)} of 10***         ||")
-    print("=========================================================")
+    score = calculate_score(score)
+
+    print(f"""{GREEN}
+    ╔══════════════════════════════════════╗
+    ║                                      ║
+    ║           QUIZ COMPLETED!            ║
+    ║                                      ║
+    ╠══════════════════════════════════════╣
+    ║                                      ║
+    ║          YOUR FINAL SCORE            ║
+    ║                                      ║
+    ║                {score}/10                ║
+    ║                                      ║
+    ╚══════════════════════════════════════╝
+    """.format(score=score))
+
+    print(f"{RESET} \n ***Thank you for playing the Quiz System! Goodbye!*** \n")
        
 
 
 
 def get_answer(questions, option , j):
     
-    print(f"=================> Question number {j} : <=================") 
-    print(questions)
-    print(option)
-    #question-number+=1
-    user_answer=input("Enter your answer: ").strip().capitalize()
+
+    print(f"\n{PURPLE}" + f"=================> Question number {j} : <=================")
+    print(f"{WHITE}  {questions}")
+
+    #print(f"{CYAN}  >> {option}")
+    for item in option:
+        print(f"{YELLOW}  |  {item:<44}|")
+
+    user_answer=input(f"{GREEN} Enter your answer: ").strip().capitalize()
 
     return user_answer
    
