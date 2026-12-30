@@ -36,9 +36,9 @@ At the end of the quiz, users receive their final score out of 10, along with a 
 
 Clone the repository:
 
-؟؟؟؟؟؟؟hazf????
+
 ```bash
-git clone <repository-url>
+git clone https://github.com/elahemotlaq/-CS50-Python-final-project.git
 ```
 
 Navigate to the project directory:
@@ -79,7 +79,7 @@ pytest project_test.py -v
 FinalProject/
 │
 ├── project.py
-├── project_test.py
+├── test_project.py
 └── README.md
 ```
 

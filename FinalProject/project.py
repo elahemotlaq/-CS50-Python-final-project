@@ -178,12 +178,7 @@ def main():
     
     for i in random.sample(range(1, 21), 5):
         j+=1
-
-        #i=random.sample(range(1, 10), 5)
-        
-        #print(f"THE QUESTION ID IS: {i}")  
         user_answer = get_answer(questions.get(i), options.get(i) , j)
-        
         results.append({
         "question": questions[i],
         "question_id": i,
@@ -191,8 +186,6 @@ def main():
         })
         print("=========================================================")
     
-    
-
 
     score, final_results = check_answer(results, correct_answers, options) 
 
