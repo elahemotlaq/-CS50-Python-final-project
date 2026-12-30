@@ -182,30 +182,27 @@ def main():
         "What is the currency of Japan?": "C",
         "Which planet is famous for its prominent rings?": "B"
     }
-    print("""
-        \033[95m
-        ██████╗ ██╗   ██╗██╗███████╗
+    print(f"""
+        {PURPLE}
+            ██████╗ ██╗   ██╗██╗███████╗
         ██╔═══██╗██║   ██║██║╚══███╔╝
         ██║   ██║██║   ██║██║  ███╔╝
         ██║▄▄ ██║██║   ██║██║ ███╔╝
         ╚██████╔╝╚██████╔╝██║███████╗
-        ╚══▀▀═╝  ╚═════╝ ╚═╝╚══════╝
-        \033[0m
-        \033[96m
+            ╚══▀▀═╝  ╚═════╝ ╚═╝╚══════╝
+        {CYAN}
             +--------------------------------+
             |        QUIZ SYSTEM v1.0        |
             +--------------------------------+
-        \033[0m
-        \033[93m
+        {YELLOW}
             >> THE APPLICATION HAS 5 QUESTIONS
             >> CHOOSE A, B, C OR D
             >> TEST YOUR KNOWLEDGE!
-        \033[0m
-        \033[95m
+        {PURPLE}
             +--------------------------------+
             |       GOOD LUCK, PLAYER!       |
             +--------------------------------+
-        \033[0m
+        {RESET}
         """)
     
     for i in random.sample(range(1, 21), 5):
@@ -216,7 +213,6 @@ def main():
         "question_id": i,
         "user_answer": user_answer
         })
-        #print("=*45")
     
 
     score, final_results = check_answer(results, correct_answers, options) 
