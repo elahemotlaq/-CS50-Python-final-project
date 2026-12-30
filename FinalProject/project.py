@@ -222,15 +222,23 @@ def main():
     score, final_results = check_answer(results, correct_answers, options) 
 
     print(f"{GREEN}=========================================================")
-    print(f"{GREEN}||" +f"{RED}       =======> FINAL RESULTS ARE HERE <=======      "+f"{GREEN}||")
+    print(f"{GREEN}||" +f"{PURPLE}       =======> FINAL RESULTS ARE HERE <=======      "+f"{GREEN}||")
     print(f"{GREEN}=========================================================")
     for result in final_results:
-        print(f"{CYAN}=========================================================")
+        
         print(f"{WHITE}Question: {result['question']}")
         print(f"{PURPLE} Your answer: {result['user_answer']}")
         print(f"{GREEN} Correct answer: {result['correct_answer']}")
-        print(f"{YELLOW} Result: {'Correct' if result['is_correct'] else 'Incorrect'}")
-    
+        #print(f"{YELLOW} Result:")
+        if result["is_correct"]:
+            print(f"{GREEN}  [ ✅ CORRECT ]")
+        else:
+            print(f"{RED}  [ ❌ INCORRECT  ]")
+
+        print(f"{CYAN}=========================================================")
+
+
+
     score = calculate_score(score)
 
     print(f"""{GREEN}
@@ -260,7 +268,7 @@ def get_answer(questions, option , j):
 
     #print(f"{CYAN}  >> {option}")
     for item in option:
-        print(f"{YELLOW}  |  {item:<44}|")
+        print(f"{YELLOW}  |  {item:<20}|")
 
     user_answer=input(f"{GREEN} Enter your answer: ").strip().capitalize()
 
@@ -275,13 +283,13 @@ def check_answer(results, correct_answers, options):
     for result in results:
         user_answer=result["user_answer"]
         question=result["question"]
-        #print(f"THE QUESTION IS EQUAL TO : {question}")
-        #print(f"THE ANSWER IS EQUAL TO : {user_answer}")
+    
         correct_letter = correct_answers[question]
         correct_answer = next(
         option for option in options[result["question_id"]]
         if option.startswith(correct_letter + ":")
         )
+
         is_correct = user_answer == correct_letter
 
         if is_correct:
@@ -299,15 +307,16 @@ def check_answer(results, correct_answers, options):
 
 
 
+
 def calculate_score(score):
-    #print(f"YOUR SCORE IS: {score}") 
 
     final_score=(score/5)*10
     return final_score
 
     
-    
 
+
+    
 
 if __name__ == "__main__":
     main()
