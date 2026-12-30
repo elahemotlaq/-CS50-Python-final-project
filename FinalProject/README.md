@@ -70,7 +70,7 @@ After completing all five questions, the application displays your final score a
 Run the unit tests using:
 
 ```bash
-pytest project_test.py -v
+pytest test_project.py -v
 ```
 
 ## Project Structure
